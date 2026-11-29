@@ -14,11 +14,12 @@ class Solution {
     void mirror(Node root) {
         // code here
         if(root==null) return;
-        mirror(root.left);
-        mirror(root.right);
         Node temp = root.left;
         root.left = root.right;
         root.right = temp;
+        mirror(root.left);
+        mirror(root.right);
+        // return root;
     }
 }
 
