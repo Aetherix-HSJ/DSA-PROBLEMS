@@ -15,25 +15,24 @@
  */
 class Solution {
     public boolean isSymmetric(TreeNode root) {
-        if(root==null) return true;
-        TreeNode l = invert(root.left);
-        TreeNode r = root.right;
-        return isSame(l,r);
+        invert(root.left);
+        return isSame(root.left, root.right);
     }
-    public TreeNode invert(TreeNode r) {
-        if(r==null) return null;
-        invert(r.left);
-        invert(r.right);
-        TreeNode temp = r.left;
-        r.left = r.right;
-        r.right = temp;
-        return r;
+    public void invert(TreeNode root) {
+        if(root==null) return;
+        TreeNode temp = root.left;
+        root.left = root.right;
+        root.right = temp;
+        invert(root.left);
+        invert(root.right);
     }
-    public boolean isSame(TreeNode l, TreeNode r){
-        if(l==null && r==null) return true;
-        if(l==null || r==null) return false;
-        if(l.val!=r.val) return false;
-        return (isSame(l.left,r.left) && isSame(l.right,r.right));
+    public boolean isSame(TreeNode left, TreeNode right){
+         if(left==null && right ==null) return true;
+         if(left==null || right ==null) return false;
+         if(left.val!=right.val) return false;
+         if(!isSame(left.left,right.left)) return false;
+         if(!isSame(left.right,right.right)) return false;
+         return true;
     }
 }
 
