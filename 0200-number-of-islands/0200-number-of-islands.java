@@ -7,49 +7,30 @@ class Solution {
         for(int i=0; i<m; i++){
             for(int j=0; j<n; j++){
                 if(grid[i][j]=='1' && !visited[i][j]){
-                   bfs(i,j,m,n,grid,visited);
+                   dfs(i,j,m,n,grid,visited);
                    count++;
                 } 
             }
         }
         return count;
     }
-    public void bfs(int i, int j,int m, int n ,char[][] grid, boolean[][]visited){
-        class pair{
-            int row;
-            int col;
-            pair(int first, int second){
-                this.row = first;
-                this.col = second;
-            }
-        }
-        Queue<pair> q = new LinkedList<>();
-        q.add(new pair(i,j));
-        visited[i][j] = true;
-        while(q.size()>0){
-            pair front = q.remove();
+    public void dfs(int i, int j,int m, int n ,char[][] grid, boolean[][]visited){
+            visited[i][j] = true;
             //
-            int a = front.row;
-            int b = front.col;
-            if((a-1)>=0 && grid[a-1][b]=='1' && !visited[a-1][b]){
-                visited[a-1][b] = true;
-                q.add(new pair(a-1,b));
+            if((i-1)>=0 && grid[i-1][j]=='1' && !visited[i-1][j]){
+                dfs(i-1,j,m,n,grid,visited);
             }
-            if((a+1)<m && grid[a+1][b]=='1'&&!visited[a+1][b]){
-                visited[a+1][b] = true;
-                q.add(new pair(a+1,b));
+            if((i+1)<m && grid[i+1][j]=='1'&&!visited[i+1][j]){
+                dfs(i+1,j,m,n,grid,visited);
             }
-            if((b-1)>=0 && grid[a][b-1]=='1' && !visited[a][b-1]){
-                visited[a][b-1] = true;
-                q.add(new pair(a,b-1));
+            if((j-1)>=0 && grid[i][j-1]=='1' && !visited[i][j-1]){
+                dfs(i,j-1,m,n,grid,visited);
             }
-            if((b+1)<n && grid[a][b+1]=='1' && !visited[a][b+1]){
-                visited[a][b+1]= true;
-                q.add(new pair(a,b+1));
+            if((j+1)<n && grid[i][j+1]=='1' && !visited[i][j+1]){
+                dfs(i,j+1,m,n,grid,visited);
             }
         }
     }
-}
 
 // Synced seamlessly with LeetHub Pro
 // Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
