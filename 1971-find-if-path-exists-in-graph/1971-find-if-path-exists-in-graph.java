@@ -12,20 +12,16 @@ class Solution {
             adj.get(a).add(b);
             adj.get(b).add(a);
         }
-        q.add(source);
-        visited[source] = true;
-        while(q.size()>0){
-            int front = q.remove();
-            //
-            for(int i=0; i<adj.get(front).size(); i++){
-                if(!visited[adj.get(front).get(i)]){
-                    visited[adj.get(front).get(i)] = true;
-                    q.add(adj.get(front).get(i));
-                }
-            }
-        }
+        dfs(adj,source,destination,visited);
         if(visited[destination]==false) return false;
         return true;
+    }
+    public void dfs(List<List<Integer>> adj, int source, int destination, boolean[] visited){
+        visited[source] = true;
+        //
+        for(int i=0; i<adj.get(source).size(); i++){
+            if(!visited[adj.get(source).get(i)]) dfs(adj,adj.get(source).get(i),destination,visited);
+        }
     }
 }
 
